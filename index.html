@@ -1,0 +1,521 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Campus 360</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f1f5fb;
+  color: #263650;
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 235px;
+  min-height: 100vh;
+  background: #142b55;
+  color: white;
+  padding: 25px 16px;
+  flex-shrink: 0;
+}
+
+.logo {
+  font-size: 21px;
+  font-weight: bold;
+  margin-bottom: 35px;
+}
+
+.menu-title {
+  color: #a9bddc;
+  font-size: 12px;
+  margin: 20px 10px 10px;
+}
+
+.sidebar button {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  margin: 6px 0;
+  border: none;
+  border-radius: 9px;
+  color: white;
+  background: transparent;
+  text-align: left;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.sidebar button:hover,
+.sidebar button.active {
+  background: #315da0;
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+  padding: 28px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.topbar h2 {
+  color: #173b70;
+}
+
+.profile {
+  background: white;
+  padding: 12px 18px;
+  border-radius: 25px;
+}
+
+/* Welcome section */
+
+.hero {
+  background: #173b70;
+  color: white;
+  padding: 25px;
+  border-radius: 15px;
+  margin-bottom: 15px;
+}
+
+.hero h1 {
+  font-size: 29px;
+  margin-bottom: 12px;
+}
+
+.hero h3 {
+  font-weight: normal;
+  margin-bottom: 10px;
+}
+
+.hero p {
+  color: #dceaff;
+}
+
+/* College photo without blue background */
+
+.college-image {
+  width: 100%;
+  margin-bottom: 25px;
+}
+
+.college-image img {
+  display: block;
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.section-title {
+  color: #173b70;
+  margin: 25px 0 16px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.card, .panel {
+  background: white;
+  padding: 23px;
+  border-radius: 13px;
+  box-shadow: 0 3px 14px #142b5510;
+}
+
+.emoji {
+  font-size: 29px;
+}
+
+.card h3 {
+  margin: 12px 0;
+  color: #173b70;
+}
+
+.card p {
+  color: #718096;
+  line-height: 1.5;
+  margin-bottom: 15px;
+}
+
+.action {
+  background: #2463b5;
+  color: white;
+  padding: 10px 17px;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.action:hover {
+  background: #173b70;
+}
+
+.panel {
+  margin-top: 22px;
+}
+
+.panel h2, .panel h3 {
+  color: #173b70;
+  margin-bottom: 15px;
+}
+
+.panel p {
+  line-height: 1.7;
+  color: #718096;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin: 18px 0;
+}
+
+.stat {
+  background: #edf4ff;
+  padding: 18px;
+  border-radius: 10px;
+}
+
+.stat h2 {
+  color: #2463b5;
+  margin-bottom: 8px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+th, td {
+  padding: 13px;
+  border-bottom: 1px solid #e4eaf2;
+  text-align: left;
+}
+
+th {
+  color: #173b70;
+  background: #edf4ff;
+}
+
+.chat-input {
+  width: 75%;
+  padding: 12px;
+  border: 1px solid #ccd5e2;
+  border-radius: 7px;
+  margin-top: 15px;
+}
+
+footer {
+  text-align: center;
+  color: #718096;
+  padding: 25px 5px;
+}
+
+@media(max-width:700px) {
+  body {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    min-height: auto;
+  }
+
+  .main {
+    padding: 15px;
+  }
+
+  .cards, .stats {
+    grid-template-columns: 1fr;
+  }
+
+  .topbar {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .college-image img {
+    height: 220px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="sidebar">
+
+  <div class="logo">🎓 Smart Campus 360</div>
+
+  <div class="menu-title">MAIN MENU</div>
+
+  <button class="active" onclick="showPage('Dashboard',this)">🏠 Dashboard</button>
+  <button onclick="showPage('Attendance',this)">📅 Attendance</button>
+  <button onclick="showPage('Time Table',this)">🕒 Time Table</button>
+  <button onclick="showPage('Announcements',this)">📢 Announcements</button>
+
+  <div class="menu-title">SMART FEATURES</div>
+
+  <button onclick="showPage('AI Assistant',this)">🤖 AI Assistant</button>
+  <button onclick="showPage('Settings',this)">⚙️ Settings</button>
+
+</nav>
+
+<main class="main">
+
+  <div class="topbar">
+    <h2>Smart Campus Dashboard</h2>
+    <div class="profile">👤 Student</div>
+  </div>
+
+  <div id="content">
+
+    <section class="hero">
+      <h1>Welcome to Smart Campus 360!</h1>
+      <h3>Your College, Your Digital World</h3>
+      <p>AI-Powered College Assistant</p>
+    </section>
+
+    <div class="college-image">
+      <img
+        src="https://images.unsplash.com/photo-1562774053-701939374585?w=1200"
+        alt="College Building">
+    </div>
+
+    <h2 class="section-title">Explore Your Campus</h2>
+
+    <div class="cards">
+
+      <div class="card">
+        <div class="emoji">📅</div>
+        <h3>Attendance</h3>
+        <p>View your attendance information.</p>
+        <button class="action" onclick="showPage('Attendance')">Explore</button>
+      </div>
+
+      <div class="card">
+        <div class="emoji">🕒</div>
+        <h3>Time Table</h3>
+        <p>Check your daily class schedule.</p>
+        <button class="action" onclick="showPage('Time Table')">Explore</button>
+      </div>
+
+      <div class="card">
+        <div class="emoji">📢</div>
+        <h3>Announcements</h3>
+        <p>Stay updated with college news.</p>
+        <button class="action" onclick="showPage('Announcements')">Explore</button>
+      </div>
+
+      <div class="card">
+        <div class="emoji">🤖</div>
+        <h3>AI Assistant</h3>
+        <p>Get help with campus questions.</p>
+        <button class="action" onclick="showPage('AI Assistant')">Explore</button>
+      </div>
+
+    </div>
+
+    <div class="panel">
+      <h3>✨ Your Campus at One Place</h3>
+      <p>
+        Smart Campus 360 brings important college services
+        together in one simple digital platform.
+        Learn, explore and stay connected!
+      </p>
+    </div>
+
+  </div>
+
+  <footer>
+    © 2027 Smart Campus 360 | AI-Powered College Assistant
+  </footer>
+
+</main>
+
+<script>
+
+function showPage(page, button) {
+
+  const content = document.getElementById("content");
+
+  document.querySelectorAll(".sidebar button").forEach(btn => {
+    btn.classList.remove("active");
+  });
+
+  if(button) {
+    button.classList.add("active");
+  }
+
+  if(page === "Dashboard") {
+    content.innerHTML = `
+      <section class="hero">
+        <h1>Welcome to Smart Campus 360!</h1>
+        <h3>Your College, Your Digital World</h3>
+        <p>AI-Powered College Assistant</p>
+      </section>
+
+      <div class="college-image">
+        <img src="https://images.unsplash.com/photo-1562774053-701939374585?w=1200"
+        alt="College Building">
+      </div>
+
+      <h2 class="section-title">Explore Your Campus</h2>
+
+      <div class="cards">
+        <div class="card">
+          <div class="emoji">📅</div>
+          <h3>Attendance</h3>
+          <p>View your attendance information.</p>
+          <button class="action" onclick="showPage('Attendance')">Explore</button>
+        </div>
+
+        <div class="card">
+          <div class="emoji">🕒</div>
+          <h3>Time Table</h3>
+          <p>Check your daily class schedule.</p>
+          <button class="action" onclick="showPage('Time Table')">Explore</button>
+        </div>
+
+        <div class="card">
+          <div class="emoji">📢</div>
+          <h3>Announcements</h3>
+          <p>Stay updated with college news.</p>
+          <button class="action" onclick="showPage('Announcements')">Explore</button>
+        </div>
+
+        <div class="card">
+          <div class="emoji">🤖</div>
+          <h3>AI Assistant</h3>
+          <p>Get help with campus questions.</p>
+          <button class="action" onclick="showPage('AI Assistant')">Explore</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>✨ Your Campus at One Place</h3>
+        <p>Smart Campus 360 brings important college services together in one simple digital platform.</p>
+      </div>`;
+  }
+
+  else if(page === "Attendance") {
+    content.innerHTML = `
+      <div class="panel">
+        <h2>📅 Attendance Overview</h2>
+        <p>Sample attendance data for project demonstration.</p>
+
+        <div class="stats">
+          <div class="stat"><h2>85%</h2><p>Attendance</p></div>
+          <div class="stat"><h2>34</h2><p>Classes Attended</p></div>
+          <div class="stat"><h2>6</h2><p>Classes Missed</p></div>
+        </div>
+
+        <h3>Subject-wise Attendance</h3>
+        <table>
+          <tr><th>Subject</th><th>Attended</th><th>Total</th><th>Percentage</th></tr>
+          <tr><td>Python</td><td>9</td><td>10</td><td>90%</td></tr>
+          <tr><td>Mathematics</td><td>8</td><td>10</td><td>80%</td></tr>
+          <tr><td>Computer Science</td><td>9</td><td>10</td><td>90%</td></tr>
+          <tr><td>English</td><td>8</td><td>10</td><td>80%</td></tr>
+        </table>
+      </div>`;
+  }
+
+  else if(page === "Time Table") {
+    content.innerHTML = `
+      <div class="panel">
+        <h2>🕒 Weekly Time Table</h2>
+        <table>
+          <tr><th>Day</th><th>9 AM</th><th>10 AM</th><th>11 AM</th></tr>
+          <tr><td>Monday</td><td>Python</td><td>Maths</td><td>English</td></tr>
+          <tr><td>Tuesday</td><td>Science</td><td>Python</td><td>Lab</td></tr>
+          <tr><td>Wednesday</td><td>Maths</td><td>English</td><td>Python</td></tr>
+          <tr><td>Thursday</td><td>Lab</td><td>Science</td><td>Maths</td></tr>
+          <tr><td>Friday</td><td>English</td><td>Python</td><td>Science</td></tr>
+        </table>
+        <p>Sample timetable for demonstration.</p>
+      </div>`;
+  }
+
+  else if(page === "Announcements") {
+    content.innerHTML = `
+      <div class="panel">
+        <h2>📢 College Announcements</h2>
+        <div class="stat">
+          <h3>📌 Notice 1</h3>
+          <p>Upcoming college events will be announced here.</p>
+        </div>
+        <br>
+        <div class="stat">
+          <h3>📌 Notice 2</h3>
+          <p>Check this section for important academic updates.</p>
+        </div>
+      </div>`;
+  }
+
+  else if(page === "AI Assistant") {
+    content.innerHTML = `
+      <div class="panel">
+        <h2>🤖 Smart Campus Assistant</h2>
+        <p>Hello! Welcome to Smart Campus 360.</p>
+        <p>Ask about attendance, timetable and announcements.</p>
+        <input class="chat-input" id="question" placeholder="Type your question...">
+        <button class="action" onclick="askAssistant()">Ask</button>
+        <p id="answer"></p>
+      </div>`;
+  }
+
+  else if(page === "Settings") {
+    content.innerHTML = `
+      <div class="panel">
+        <h2>⚙️ Settings</h2>
+        <p>Smart Campus 360 project settings.</p>
+        <p>Profile: Student</p>
+        <p>Notifications: Enabled (demo)</p>
+      </div>`;
+  }
+}
+
+function askAssistant() {
+  const question = document.getElementById("question").value.toLowerCase();
+  const answer = document.getElementById("answer");
+
+  if(question.includes("attendance")) {
+    answer.innerText = "Your sample attendance is 85%.";
+  }
+  else if(question.includes("time") || question.includes("class")) {
+    answer.innerText = "Please check the Time Table section for your classes.";
+  }
+  else if(question.includes("announcement") || question.includes("notice")) {
+    answer.innerText = "Please check the Announcements section for college updates.";
+  }
+  else {
+    answer.innerText = "I can help with attendance, timetable and announcements. Try asking about these topics.";
+  }
+}
+
+</script>
+
+</body>
+</html>

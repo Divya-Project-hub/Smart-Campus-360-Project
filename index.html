@@ -4,438 +4,324 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Smart Campus 360 - Version 4.0</title>
-
+<title>Smart Campus 360</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#f1f5f9;color:#1e293b}
-.hidden{display:none!important}
-button{cursor:pointer}
-
-#loginPage{
-min-height:100vh;display:flex;justify-content:center;
-align-items:center;padding:20px;
-background:linear-gradient(135deg,#0f172a,#2563eb)
-}
-.login-box{
-background:white;padding:35px;border-radius:16px;
-width:100%;max-width:400px;text-align:center
-}
-.login-box h1{color:#2563eb;margin-bottom:10px}
-.login-box p{color:#64748b;margin-bottom:20px}
-.login-box input{
-width:100%;padding:13px;margin:9px 0;
-border:1px solid #cbd5e1;border-radius:7px
-}
-.login-box button{
-width:100%;padding:13px;background:#2563eb;
-color:white;border:0;border-radius:7px;margin-top:10px
-}
-
-#app{display:flex;min-height:100vh}
-.sidebar{
-width:240px;background:#0f172a;color:white;
-padding:25px 15px;flex-shrink:0
-}
-.sidebar h2{text-align:center;color:#60a5fa;margin-bottom:30px}
-.sidebar button{
-width:100%;padding:13px;margin:5px 0;
-background:transparent;border:0;color:white;
-text-align:left;border-radius:7px;font-size:14px
-}
-.sidebar button:hover,.sidebar button.active{background:#2563eb}
-
-.main{flex:1;padding:25px;min-width:0}
-.topbar{
-display:flex;justify-content:space-between;
-align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:25px
-}
-.topbar h2{color:#1e40af}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f1f5fb;color:#243047}
+button,input{font:inherit}
+button{cursor:pointer;border:0;border-radius:9px;padding:11px 16px;background:#2563eb;color:white}
+button:hover{opacity:.88}
+.login{min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#153e90,#3988e8);padding:20px}
+.login-card{background:white;padding:35px;border-radius:18px;width:min(390px,100%);text-align:center;box-shadow:0 12px 35px #102c5a55}
+.login-card h1{color:#1d4ed8;margin-bottom:10px}
+.login-card input{width:100%;padding:13px;margin:10px 0;border:1px solid #ccd5e3;border-radius:8px}
+.login-card button{width:100%;margin-top:10px}
+.app{display:none;min-height:100vh}
+.sidebar{width:245px;background:#142b52;color:white;padding:22px 15px;position:fixed;inset:0 auto 0 0;overflow:auto}
+.brand{font-size:21px;font-weight:bold;margin:8px 10px 30px}
+.nav-title{font-size:11px;color:#9db5dc;margin:20px 10px 8px}
+.nav-btn{display:block;width:100%;text-align:left;background:transparent;color:#dce8ff;margin:5px 0}
+.nav-btn.active,.nav-btn:hover{background:#28569b}
+.main{margin-left:245px;padding:25px;max-width:1500px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:25px}
+.topbar h2{color:#183b70}
+.profile{background:white;padding:10px 15px;border-radius:10px}
 .section{display:none}
 .section.active{display:block}
-.section-title{color:#1e40af;margin-bottom:20px}
-
-.welcome{
-background:linear-gradient(120deg,#2563eb,#0f172a);
-color:white;padding:35px;border-radius:14px;margin-bottom:22px
-}
-.welcome h1{margin-bottom:12px}
-.welcome p{line-height:1.6}
-
-.cards{
-display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
-gap:16px;margin:18px 0
-}
-.card{
-background:white;padding:22px;border-radius:12px;
-box-shadow:0 3px 12px #0000000c
-}
-.card h3{color:#2563eb;margin-bottom:12px}
-.card p{color:#475569;line-height:1.6}
-.big-number{font-size:30px;font-weight:bold;color:#1e40af}
-
-.profile-card{
-display:flex;align-items:center;gap:18px;
-background:white;padding:20px;border-radius:12px;margin-bottom:20px
-}
-.avatar{
-width:58px;height:58px;border-radius:50%;
-background:#dbeafe;color:#1d4ed8;
-display:flex;align-items:center;justify-content:center;
-font-size:25px;font-weight:bold
-}
-
-.progress{
-background:#e2e8f0;height:12px;border-radius:20px;
-margin-top:10px;overflow:hidden
-}
-.progress div{height:100%;background:#2563eb;border-radius:20px}
-
-.quick-btn{
-background:#eff6ff;border:0;color:#1d4ed8;
-padding:12px;border-radius:8px;margin:5px;
-font-weight:bold
-}
-.notice{
-background:white;padding:18px;margin:12px 0;
-border-left:5px solid #2563eb;border-radius:8px
-}
-table{
-width:100%;border-collapse:collapse;
-background:white;margin-top:15px
-}
-th,td{padding:13px;border:1px solid #e2e8f0;text-align:left}
-th{background:#2563eb;color:white}
-
-.chat-box{background:white;padding:20px;border-radius:10px;max-width:700px}
-#chatMessages{min-height:160px;max-height:280px;overflow-y:auto}
-.message{background:#eff6ff;padding:12px;border-radius:8px;margin:10px 0}
-.chat-input{display:flex;gap:8px;margin-top:15px}
-.chat-input input{
-flex:1;min-width:0;padding:12px;
-border:1px solid #cbd5e1;border-radius:7px
-}
-.chat-input button,.primary-btn{
-background:#2563eb;color:white;border:0;
-padding:12px 18px;border-radius:7px
-}
-footer{text-align:center;padding:25px;color:#64748b}
-
-@media(max-width:700px){
-#app{display:block}
-.sidebar{width:100%}
-.sidebar button{width:48%;display:inline-block}
-.main{padding:15px}
-.welcome{padding:23px}
-table{font-size:12px}
-th,td{padding:8px}
+.hero{background:linear-gradient(120deg,#1d4ed8,#55a3f5);color:white;padding:28px;border-radius:16px;margin-bottom:22px}
+.hero h1{font-size:28px;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin:18px 0}
+.card{background:white;padding:20px;border-radius:13px;box-shadow:0 3px 12px #203b6410}
+.card h3{margin-bottom:12px;color:#244a83}
+.number{font-size:28px;font-weight:bold;color:#2563eb}
+.muted{color:#68778e;font-size:14px}
+.progress{height:10px;background:#e5eaf2;border-radius:20px;margin:12px 0;overflow:hidden}
+.progress span{display:block;height:100%;background:#2c80e8;border-radius:20px}
+.section-title{margin:10px 0 15px;color:#1d3e70}
+table{width:100%;border-collapse:collapse;background:white;border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:13px;border-bottom:1px solid #e8edf4}
+th{background:#eaf1fc;color:#244a83}
+.notice{background:white;padding:17px;border-radius:12px;margin:12px 0;border-left:4px solid #3985e8}
+.notice small{color:#718096}
+.search{padding:12px;border:1px solid #ccd5e3;border-radius:9px;width:min(100%,420px);margin:8px 0 15px}
+.chatbox{background:white;padding:18px;border-radius:14px;max-width:800px}
+.chat-messages{height:300px;overflow:auto;border:1px solid #e4eaf2;padding:13px;border-radius:10px;margin-bottom:12px}
+.message{padding:11px 13px;margin:8px 0;border-radius:10px;max-width:90%;line-height:1.5}
+.bot{background:#eaf1fc}
+.user{background:#dbeafe;margin-left:auto}
+.chat-input{display:flex;gap:8px}
+.chat-input input{flex:1;min-width:0;padding:12px;border:1px solid #ccd5e3;border-radius:9px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.chips button{background:#e8f0ff;color:#2455a0;font-size:13px}
+footer{text-align:center;color:#77849a;margin:35px 0 10px;font-size:13px}
+.logout{background:#dc4545}
+@media(max-width:760px){
+.sidebar{position:static;width:100%;padding:15px}
+.brand{margin-bottom:15px}
+.sidebar nav{display:grid;grid-template-columns:repeat(2,1fr);gap:3px}
+.nav-title{grid-column:1/-1}
+.main{margin-left:0;padding:16px}
+.topbar{align-items:flex-start}
 }
 </style>
 </head>
-
 <body>
 
-<!-- LOGIN -->
-<div id="loginPage">
-<div class="login-box">
-<h1>Smart Campus 360</h1>
-<p>AI-Powered College Assistant</p>
-<input id="studentId" placeholder="Enter Student ID">
-<input id="studentPassword" type="password" placeholder="Enter Password">
-<button onclick="login()">Login</button>
-<p id="loginMessage" style="color:red;margin-top:15px"></p>
-<small>Demo Login: Enter any Student ID and password.</small>
-</div>
-</div>
-
-<!-- APPLICATION -->
-<div id="app" class="hidden">
-
-<aside class="sidebar">
-<h2>Smart Campus 360</h2>
-<button class="active" onclick="showSection('dashboard',this)">🏠 Dashboard</button>
-<button onclick="showSection('attendance',this)">📊 Attendance</button>
-<button onclick="showSection('timetable',this)">📅 Time Table</button>
-<button onclick="showSection('announcements',this)">📢 Announcements</button>
-<button onclick="showSection('assistant',this)">🤖 AI Assistant</button>
-<button onclick="showSection('settings',this)">⚙️ Settings</button>
-<button onclick="logout()">🚪 Logout</button>
-</aside>
-
-<main class="main">
-
-<div class="topbar">
-<h2>Smart Campus 360</h2>
-<p id="studentWelcome">Welcome, Student!</p>
+<div class="login" id="loginPage">
+ <div class="login-card">
+  <h1>Smart Campus 360</h1>
+  <p class="muted">Your College, Your Digital World</p>
+  <input id="studentId" placeholder="Enter Student ID">
+  <input id="password" type="password" placeholder="Enter Password">
+  <button onclick="login()">Login</button>
+  <p class="muted" style="margin-top:15px">Demo login: enter any ID and password</p>
+  <p id="loginError" style="color:#dc4545;margin-top:10px"></p>
+ </div>
 </div>
 
-<!-- DASHBOARD -->
-<section id="dashboard" class="section active">
+<div class="app" id="app">
+ <aside class="sidebar">
+  <div class="brand">🎓 Smart Campus 360</div>
+  <nav>
+   <div class="nav-title">MAIN MENU</div>
+   <button class="nav-btn active" onclick="showSection('dashboard',this)">🏠 Dashboard</button>
+   <button class="nav-btn" onclick="showSection('attendance',this)">📊 Attendance</button>
+   <button class="nav-btn" onclick="showSection('timetable',this)">📅 Time Table</button>
+   <button class="nav-btn" onclick="showSection('announcements',this)">📢 Announcements</button>
+   <div class="nav-title">SMART FEATURES</div>
+   <button class="nav-btn" onclick="showSection('assistant',this)">🤖 AI Assistant</button>
+   <button class="nav-btn" onclick="showSection('planner',this)">📝 Study Planner</button>
+   <button class="nav-btn" onclick="showSection('settings',this)">⚙️ Settings</button>
+   <button class="nav-btn logout" onclick="logout()">↩ Logout</button>
+  </nav>
+ </aside>
 
-<div class="welcome">
-<h1>Welcome to Smart Campus 360!</h1>
-<p>Your College, Your Digital World</p>
-<br>
-<h3>AI-Powered College Assistant</h3>
-<p>Explore your campus and manage your academic information in one place.</p>
-</div>
+ <main class="main">
+  <div class="topbar">
+   <h2>Smart Campus 360</h2>
+   <div class="profile">👤 <span id="profileId">Student</span></div>
+  </div>
 
-<div class="profile-card">
-<div class="avatar">S</div>
-<div>
-<h3 id="dashboardStudent">Student Profile</h3>
-<p>Welcome to your digital campus dashboard.</p>
-</div>
-</div>
+  <section class="section active" id="dashboard">
+   <div class="hero">
+    <h1>Welcome to Smart Campus 360!</h1>
+    <p>Your College, Your Digital World</p>
+    <p style="margin-top:12px">An easy place to view your academic information.</p>
+   </div>
+   <h2 class="section-title">Student Dashboard</h2>
+   <div class="grid">
+    <div class="card"><h3>Overall Attendance</h3><div class="number">85%</div><p class="muted">Sample attendance data</p><div class="progress"><span style="width:85%"></span></div></div>
+    <div class="card"><h3>Classes Attended</h3><div class="number">34</div><p class="muted">Out of 40 sample classes</p></div>
+    <div class="card"><h3>Classes Missed</h3><div class="number">6</div><p class="muted">Sample record</p></div>
+    <div class="card"><h3>Study Planner</h3><div class="number" id="taskCount">0</div><p class="muted">Tasks added</p></div>
+   </div>
+   <h2 class="section-title">Quick Navigation</h2>
+   <div class="grid">
+    <div class="card"><h3>📊 Attendance</h3><p class="muted">View attendance summary</p><br><button onclick="goTo('attendance')">Open</button></div>
+    <div class="card"><h3>📅 Time Table</h3><p class="muted">View weekly schedule</p><br><button onclick="goTo('timetable')">Open</button></div>
+    <div class="card"><h3>📢 Announcements</h3><p class="muted">View college notices</p><br><button onclick="goTo('announcements')">Open</button></div>
+    <div class="card"><h3>🤖 AI Assistant</h3><p class="muted">Ask campus questions</p><br><button onclick="goTo('assistant')">Open</button></div>
+   </div>
+   <div class="card"><h3>Today's Reminder</h3><p class="muted">Check your timetable and announcements regularly.</p></div>
+  </section>
 
-<div class="cards">
-<div class="card">
-<h3>📊 Attendance</h3>
-<div class="big-number">85%</div>
-<p>Sample overall attendance</p>
-</div>
+  <section class="section" id="attendance">
+   <h2 class="section-title">Attendance Details</h2>
+   <div class="card"><h3>Overall Attendance</h3><div class="number">85%</div><div class="progress"><span style="width:85%"></span></div><p class="muted">34 attended · 6 missed · 40 total sample classes</p></div>
+   <div class="grid">
+    <div class="card"><h3>Python</h3><div class="number">90%</div><p>9 / 10 classes</p><div class="progress"><span style="width:90%"></span></div></div>
+    <div class="card"><h3>Mathematics</h3><div class="number">80%</div><p>8 / 10 classes</p><div class="progress"><span style="width:80%"></span></div></div>
+    <div class="card"><h3>Computer Science</h3><div class="number">90%</div><p>9 / 10 classes</p><div class="progress"><span style="width:90%"></span></div></div>
+    <div class="card"><h3>English</h3><div class="number">80%</div><p>8 / 10 classes</p><div class="progress"><span style="width:80%"></span></div></div>
+   </div>
+   <p class="muted">Note: These are sample values, not actual college records.</p>
+  </section>
 
-<div class="card">
-<h3>📚 Classes Attended</h3>
-<div class="big-number">34</div>
-<p>Sample attended classes</p>
-</div>
+  <section class="section" id="timetable">
+   <h2 class="section-title">Weekly Time Table</h2>
+   <div class="card" style="overflow:auto">
+    <table><thead><tr><th>Day</th><th>9:00–10:00</th><th>10:00–11:00</th><th>11:00–12:00</th></tr></thead>
+    <tbody>
+     <tr><td>Monday</td><td>Python</td><td>Mathematics</td><td>English</td></tr>
+     <tr><td>Tuesday</td><td>Computer Science</td><td>Python</td><td>Mathematics</td></tr>
+     <tr><td>Wednesday</td><td>English</td><td>Computer Science</td><td>Python</td></tr>
+     <tr><td>Thursday</td><td>Mathematics</td><td>English</td><td>Computer Science</td></tr>
+     <tr><td>Friday</td><td>Python</td><td>Mathematics</td><td>Computer Science</td></tr>
+    </tbody></table>
+   </div>
+   <p class="muted" style="margin-top:12px">Sample timetable for demonstration.</p>
+  </section>
 
-<div class="card">
-<h3>📅 Classes Missed</h3>
-<div class="big-number">6</div>
-<p>Sample missed classes</p>
-</div>
+  <section class="section" id="announcements">
+   <h2 class="section-title">College Announcements</h2>
+   <input class="search" id="noticeSearch" placeholder="Search announcements..." oninput="filterNotices()">
+   <div id="noticeList">
+    <div class="notice"><h3>📌 College Notice</h3><p>Check the college office for the latest updates.</p><small>Sample announcement</small></div>
+    <div class="notice"><h3>📚 Academic Reminder</h3><p>Students are advised to review their weekly timetable.</p><small>Sample announcement</small></div>
+    <div class="notice"><h3>🎓 Student Activities</h3><p>Stay informed about upcoming student activities.</p><small>Sample announcement</small></div>
+   </div>
+   <p class="muted">These are demo announcements, not official college notices.</p>
+  </section>
 
-<div class="card">
-<h3>📢 Announcements</h3>
-<div class="big-number">3</div>
-<p>Sample college notices</p>
-</div>
-</div>
+  <section class="section" id="assistant">
+   <h2 class="section-title">🤖 Campus Assistant</h2>
+   <div class="chatbox">
+    <p class="muted">Ask a question about attendance, timetable, announcements or study planning.</p>
+    <div class="chips">
+     <button onclick="quickAsk('What is my attendance?')">Attendance</button>
+     <button onclick="quickAsk('Show my timetable')">Timetable</button>
+     <button onclick="quickAsk('Any announcements?')">Announcements</button>
+     <button onclick="quickAsk('Give me study tips')">Study tips</button>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+     <div class="message bot">Hello! Welcome to Smart Campus 360. How can I help you?</div>
+    </div>
+    <div class="chat-input">
+     <input id="chatInput" placeholder="Type your question..." onkeydown="if(event.key==='Enter')sendMessage()">
+     <button onclick="sendMessage()">Send</button>
+    </div>
+   </div>
+   <p class="muted" style="margin-top:12px">Demo assistant: answers are based on predefined sample information, not a live AI service.</p>
+  </section>
 
-<div class="card">
-<h3>Attendance Summary</h3>
-<p>Overall Attendance - 85%</p>
-<div class="progress"><div style="width:85%"></div></div>
-</div>
+  <section class="section" id="planner">
+   <h2 class="section-title">📝 Study Planner</h2>
+   <div class="card">
+    <h3>Add a study task</h3>
+    <input class="search" id="taskInput" placeholder="Example: Revise Python basics">
+    <button onclick="addTask()">Add Task</button>
+    <div id="taskList" style="margin-top:18px"></div>
+   </div>
+  </section>
 
-<br>
+  <section class="section" id="settings">
+   <h2 class="section-title">Settings</h2>
+   <div class="card">
+    <h3>Student Profile</h3>
+    <p style="margin:12px 0">Student ID: <strong id="settingsId">Student</strong></p>
+    <p class="muted">This is a demonstration profile.</p>
+    <hr style="margin:18px 0;border:0;border-top:1px solid #e5eaf2">
+    <h3>About Project</h3>
+    <p style="margin-top:10px">Smart Campus 360 – AI-Powered College Assistant</p>
+    <p class="muted" style="margin-top:8px">Version 5.0 · Front-end demonstration</p>
+   </div>
+  </section>
 
-<div class="cards">
-<div class="card">
-<h3>📖 Today's Classes</h3>
-<p>9:00 AM - Python</p>
-<p>10:00 AM - Mathematics</p>
-<p>11:00 AM - Computer Science</p>
-<p style="margin-top:10px">Sample schedule for demonstration.</p>
-</div>
-
-<div class="card">
-<h3>📢 Latest Announcements</h3>
-<p>• Academic updates</p>
-<p>• Examination schedule update</p>
-<p>• Upcoming college events</p>
-</div>
-</div>
-
-<div class="card">
-<h3>Quick Navigation</h3>
-<button class="quick-btn" onclick="goTo('attendance')">Attendance</button>
-<button class="quick-btn" onclick="goTo('timetable')">Time Table</button>
-<button class="quick-btn" onclick="goTo('announcements')">Announcements</button>
-<button class="quick-btn" onclick="goTo('assistant')">AI Assistant</button>
-</div>
-
-<br>
-<h2 style="color:#1e40af;margin-bottom:15px">Explore Your Campus</h2>
-<img src="https://images.unsplash.com/photo-1562774053-701939374585?w=1200"
-alt="College Campus"
-style="width:100%;max-height:300px;object-fit:cover;border-radius:12px">
-
-</section>
-
-<!-- ATTENDANCE -->
-<section id="attendance" class="section">
-<h2 class="section-title">Student Attendance</h2>
-
-<div class="cards">
-<div class="card">
-<h3>Overall Attendance</h3>
-<div class="big-number">85%</div>
-<div class="progress"><div style="width:85%"></div></div>
-</div>
-<div class="card">
-<h3>Classes Attended</h3>
-<div class="big-number">34</div>
-</div>
-<div class="card">
-<h3>Classes Missed</h3>
-<div class="big-number">6</div>
-</div>
-</div>
-
-<div class="card">
-<h3>Subject-wise Attendance</h3>
-<br>
-<p>Python - 9/10 (90%)</p>
-<div class="progress"><div style="width:90%"></div></div>
-<br>
-<p>Mathematics - 8/10 (80%)</p>
-<div class="progress"><div style="width:80%"></div></div>
-<br>
-<p>Computer Science - 9/10 (90%)</p>
-<div class="progress"><div style="width:90%"></div></div>
-<br>
-<p>English - 8/10 (80%)</p>
-<div class="progress"><div style="width:80%"></div></div>
-</div>
-<p style="margin-top:15px;color:#64748b">Note: Sample attendance data only.</p>
-</section>
-
-<!-- TIMETABLE -->
-<section id="timetable" class="section">
-<h2 class="section-title">Weekly Time Table</h2>
-<table>
-<tr><th>Day</th><th>9:00 - 10:00</th><th>10:00 - 11:00</th></tr>
-<tr><td>Monday</td><td>Python</td><td>Mathematics</td></tr>
-<tr><td>Tuesday</td><td>English</td><td>Computer Science</td></tr>
-<tr><td>Wednesday</td><td>Mathematics</td><td>Python</td></tr>
-<tr><td>Thursday</td><td>Computer Science</td><td>English</td></tr>
-<tr><td>Friday</td><td>Python</td><td>Computer Science</td></tr>
-</table>
-<p style="margin-top:15px;color:#64748b">Note: Sample timetable only.</p>
-</section>
-
-<!-- ANNOUNCEMENTS -->
-<section id="announcements" class="section">
-<h2 class="section-title">College Announcements</h2>
-<div class="notice">
-<h3>📢 College Notice</h3>
-<p>Students are requested to check their academic updates regularly.</p>
-</div>
-<div class="notice">
-<h3>📅 Examination Update</h3>
-<p>Examination schedule will be announced by the college.</p>
-</div>
-<div class="notice">
-<h3>🎓 College Events</h3>
-<p>Stay updated with upcoming college activities and events.</p>
-</div>
-<p style="color:#64748b">Note: These are sample notices.</p>
-</section>
-
-<!-- AI ASSISTANT -->
-<section id="assistant" class="section">
-<h2 class="section-title">AI Campus Assistant</h2>
-<div class="chat-box">
-<div id="chatMessages">
-<div class="message">Hello! Welcome to Smart Campus 360. Ask me about attendance, timetable or announcements.</div>
-</div>
-<div class="chat-input">
-<input id="userQuestion" placeholder="Type your question..."
-onkeydown="if(event.key==='Enter')askAssistant()">
-<button onclick="askAssistant()">Send</button>
-</div>
-</div>
-<p style="margin-top:15px;color:#64748b">
-Note: Demo assistant with predefined responses, not a live AI service.
-</p>
-</section>
-
-<!-- SETTINGS -->
-<section id="settings" class="section">
-<h2 class="section-title">Settings</h2>
-<div class="card">
-<h3>Student Profile</h3>
-<br>
-<p id="profileId">Student ID:</p>
-<br>
-<p>Application: Smart Campus 360</p>
-<br>
-<p>Version: 4.0</p>
-<br>
-<label><input type="checkbox" checked> Enable demo notifications</label>
-</div>
-</section>
-
-<footer>© 2027 Smart Campus 360 | AI-Powered College Assistant</footer>
-</main>
+  <footer>© 2027 Smart Campus 360 | AI-Powered College Assistant</footer>
+ </main>
 </div>
 
 <script>
+let currentStudent = "";
+
 function login(){
-const id=document.getElementById("studentId").value.trim();
-const password=document.getElementById("studentPassword").value;
-
-if(!id || !password){
-document.getElementById("loginMessage").textContent="Please enter Student ID and Password.";
-return;
+ const id=document.getElementById("studentId").value.trim();
+ const pass=document.getElementById("password").value.trim();
+ if(!id||!pass){
+  document.getElementById("loginError").textContent="Please enter both Student ID and Password.";
+  return;
+ }
+ currentStudent=id;
+ document.getElementById("profileId").textContent=id;
+ document.getElementById("settingsId").textContent=id;
+ document.getElementById("loginPage").style.display="none";
+ document.getElementById("app").style.display="block";
+ showSection("dashboard",document.querySelector(".nav-btn"));
 }
-
-document.getElementById("loginPage").classList.add("hidden");
-document.getElementById("app").classList.remove("hidden");
-document.getElementById("studentWelcome").textContent="Welcome, "+id+"!";
-document.getElementById("dashboardStudent").textContent="Welcome, "+id+"!";
-document.getElementById("profileId").textContent="Student ID: "+id;
-}
-
 function logout(){
-document.getElementById("app").classList.add("hidden");
-document.getElementById("loginPage").classList.remove("hidden");
-document.getElementById("studentId").value="";
-document.getElementById("studentPassword").value="";
-document.getElementById("loginMessage").textContent="";
+ document.getElementById("app").style.display="none";
+ document.getElementById("loginPage").style.display="grid";
+ document.getElementById("password").value="";
 }
-
-function showSection(id,button){
-document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
-document.getElementById(id).classList.add("active");
-document.querySelectorAll(".sidebar button").forEach(b=>b.classList.remove("active"));
-button.classList.add("active");
+function showSection(id,btn){
+ document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll(".nav-btn").forEach(b=>b.classList.remove("active"));
+ if(btn)btn.classList.add("active");
 }
-
 function goTo(id){
-const buttons=document.querySelectorAll(".sidebar button");
-const names=["dashboard","attendance","timetable","announcements","assistant","settings"];
-const index=names.indexOf(id);
-if(index>=0)showSection(id,buttons[index]);
+ const buttons=[...document.querySelectorAll(".nav-btn")];
+ const btn=buttons.find(b=>b.getAttribute("onclick")?.includes("'"+id+"'"));
+ showSection(id,btn);
 }
-
-function askAssistant(){
-const input=document.getElementById("userQuestion");
-const question=input.value.trim().toLowerCase();
-if(!question)return;
-
-const messages=document.getElementById("chatMessages");
-const user=document.createElement("div");
-user.className="message";
-user.textContent="You: "+input.value;
-messages.appendChild(user);
-
-let answer="Sorry, I can answer questions about attendance, timetable and announcements in this demo.";
-
-if(question.includes("attendance")){
-answer="Your sample overall attendance is 85%. Please check the Attendance section for subject-wise details.";
-}else if(question.includes("time")||question.includes("timetable")||question.includes("class")){
-answer="Your weekly class schedule is available in the Time Table section.";
-}else if(question.includes("announcement")||question.includes("notice")||question.includes("event")){
-answer="Please visit the Announcements section to view college notices.";
-}else if(question.includes("hello")||question.includes("hi")){
-answer="Hello! Welcome to Smart Campus 360. How can I help you?";
-}else if(question.includes("help")){
-answer="You can ask me about attendance, timetable and college announcements.";
+function filterNotices(){
+ const q=document.getElementById("noticeSearch").value.toLowerCase();
+ document.querySelectorAll("#noticeList .notice").forEach(n=>{
+  n.style.display=n.innerText.toLowerCase().includes(q)?"block":"none";
+ });
 }
-
-const bot=document.createElement("div");
-bot.className="message";
-bot.textContent="Assistant: "+answer;
-messages.appendChild(bot);
-messages.scrollTop=messages.scrollHeight;
-input.value="";
+function addMessage(text,type){
+ const div=document.createElement("div");
+ div.className="message "+type;
+ div.textContent=text;
+ const box=document.getElementById("chatMessages");
+ box.appendChild(div);
+ box.scrollTop=box.scrollHeight;
+}
+function assistantReply(q){
+ q=q.toLowerCase();
+ if(q.includes("attendance"))return "Your sample overall attendance is 85%. Please check the Attendance section for subject-wise details.";
+ if(q.includes("time")||q.includes("timetable")||q.includes("class"))return "Your weekly class schedule is available in the Time Table section.";
+ if(q.includes("announcement")||q.includes("notice")||q.includes("event"))return "Please visit the Announcements section to view sample college notices.";
+ if(q.includes("study")||q.includes("tips"))return "Try studying one topic at a time, reviewing your notes regularly, and using your Study Planner to organize tasks.";
+ if(q.includes("hello")||q.includes("hi"))return "Hello! How can I help you with your campus information?";
+ if(q.includes("help"))return "I can help with sample attendance, timetable, announcements and study tips.";
+ return "I can help with attendance, timetable, announcements and study tips. Try asking about one of these topics.";
+}
+function sendMessage(){
+ const input=document.getElementById("chatInput");
+ const q=input.value.trim();
+ if(!q)return;
+ addMessage(q,"user");
+ addMessage(assistantReply(q),"bot");
+ input.value="";
+}
+function quickAsk(q){
+ document.getElementById("chatInput").value=q;
+ sendMessage();
+}
+let tasks=[];
+function addTask(){
+ const input=document.getElementById("taskInput");
+ const value=input.value.trim();
+ if(!value)return;
+ tasks.push({text:value,done:false});
+ input.value="";
+ renderTasks();
+}
+function toggleTask(index){
+ tasks[index].done=!tasks[index].done;
+ renderTasks();
+}
+function deleteTask(index){
+ tasks.splice(index,1);
+ renderTasks();
+}
+function renderTasks(){
+ const list=document.getElementById("taskList");
+ list.innerHTML="";
+ tasks.forEach((task,i)=>{
+  const row=document.createElement("div");
+  row.style.cssText="display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #e5eaf2";
+  const check=document.createElement("input");
+  check.type="checkbox";
+  check.checked=task.done;
+  check.onchange=()=>toggleTask(i);
+  const label=document.createElement("span");
+  label.textContent=task.text;
+  label.style.flex="1";
+  if(task.done)label.style.textDecoration="line-through";
+  const del=document.createElement("button");
+  del.textContent="Delete";
+  del.style.background="#dc4545";
+  del.onclick=()=>deleteTask(i);
+  row.append(check,label,del);
+  list.appendChild(row);
+ });
+ document.getElementById("taskCount").textContent=tasks.length;
 }
 </script>
-
 </body>
 </html>
+
 
